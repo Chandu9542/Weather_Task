@@ -1,0 +1,30 @@
+<section class="page shell">
+  <div class="header-row">
+    <h1>Country Explorer</h1>
+    <p>Search countries, view details, and fetch weather for the capital city.</p>
+  </div>
+
+  <div class="search-row">
+    <input
+      type="search"
+      placeholder="Search by country, region, or capital"
+      [(ngModel)]="query"
+      aria-label="Search countries"
+    />
+  </div>
+
+  <div *ngIf="loading()" class="status">Loading countries...</div>
+  <div *ngIf="error()" class="status error">{{ error() }}</div>
+
+  <div *ngIf="!loading() && !error()" class="grid">
+    <article *ngFor="let country of filteredCountries" class="country-card">
+      <img [src]="getFlagUrl(country)" [alt]="country.name.common + ' flag'" />
+      <div class="card-content">
+        <h2>{{ country.name.common }}</h2>
+        <p><strong>Region:</strong> {{ country.region }}</p>
+        <p><strong>Population:</strong> {{ country.population | number }}</p>
+        <a [routerLink]="['/country', country.cca3]" class="details-link">View details</a>
+      </div>
+    </article>
+  </div>
+</section>

@@ -1,0 +1,33 @@
+<section class="page details-shell">
+  <button type="button" class="back-button" (click)="onBack()"><- Back to all countries</button>
+
+  <div *ngIf="loading()" class="status">Loading country details...</div>
+  <div *ngIf="error() && !loading()" class="status error">{{ error() }}</div>
+
+  <div *ngIf="country() && !loading()" class="details-card">
+    <header class="country-header">
+      <div>
+        <h1>{{ country()?.name?.common }}</h1>
+        <p>{{ country()?.region }} - {{ country()?.subregion || 'No subregion' }}</p>
+      </div>
+      <img [src]="getFlagUrl(country())" [alt]="country()?.name?.common + ' flag'" />
+    </header>
+
+    <div class="info-grid">
+      <div><strong>Capital</strong><br />{{ getCapital() }}</div>
+      <div><strong>Population</strong><br />{{ country()?.population | number }}</div>
+      <div><strong>Currencies</strong><br />{{ currenciesDisplay }}</div>
+    </div>
+
+    <section class="weather-section">
+      <h2>Weather in {{ getCapital() }}</h2>
+      <div *ngIf="weatherLoading()" class="status">Loading weather...</div>
+      <div *ngIf="weather() && !weatherLoading()" class="weather-card">
+        <p><strong>Temperature:</strong> {{ weather()?.temperature }} deg C</p>
+        <p><strong>Condition:</strong> {{ weather()?.weather }}</p>
+        <p><strong>Wind speed:</strong> {{ weather()?.windspeed }} km/h</p>
+      </div>
+      <div *ngIf="!weather() && !weatherLoading()" class="status">Weather data is unavailable for this capital.</div>
+    </section>
+  </div>
+</section>
